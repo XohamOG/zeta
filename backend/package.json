@@ -21,7 +21,7 @@
   "license": "MIT",
   "dependencies": {
     "@zetachain/toolkit": "^12.0.0",
-    "@zetachain/protocol-contracts": "^10.0.0",
+    "@zetachain/protocol-contracts": "^13.1.0-rc3",
     "@google/generative-ai": "^0.2.1",
     "express": "^4.18.2",
     "cors": "^2.8.5",
