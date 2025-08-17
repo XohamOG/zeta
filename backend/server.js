@@ -16,11 +16,29 @@ const eventRoutes = require('./routes/events');
 const blockchainRoutes = require('./routes/blockchain');
 const analyticsRoutes = require('./routes/analytics');
 const mockRoutes = require('./routes/mock');
+const aiRoutes = require('./routes/ai');
+const musicDataRoutes = require('./routes/musicData');
 
 // Import middleware
 const errorHandler = require('./middleware/errorHandler');
 const { connectDB } = require('./config/database');
 const { connectRedis } = require('./config/redis');
+
+// Initialize services
+let googleAIService, musicDataAggregator;
+async function initializeServices() {
+  try {
+    const { default: GoogleAIService } = await import('./services/GoogleAIService.js');
+    const { default: MusicDataAggregator } = await import('./services/MusicDataAggregator.js');
+    
+    googleAIService = new GoogleAIService();
+    musicDataAggregator = new MusicDataAggregator();
+    
+    console.log('✅ AI and Music services initialized');
+  } catch (error) {
+    console.error('⚠️ Failed to initialize services:', error.message);
+  }
+}
 
 // Initialize Express app
 const app = express();
@@ -75,6 +93,8 @@ app.use('/api/events', eventRoutes);
 app.use('/api/blockchain', blockchainRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/mock', mockRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/music-data', musicDataRoutes);
 
 // Socket.io for real-time features
 io.on('connection', (socket) => {
@@ -114,9 +134,22 @@ app.use('*', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📱 Environment: ${process.env.NODE_ENV || 'development'}`);
+// Initialize services and start server
+async function startServer() {
+  await initializeServices();
+  
+  server.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📱 Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`🎵 ZetaChain Multichain Event Ticketing Platform`);
+    console.log(`🤖 AI-Powered Fan Engagement System Active`);
+    console.log(`🎤 Multi-Platform Music Data Aggregation Ready`);
+  });
+}
+
+startServer().catch(error => {
+  console.error('Failed to start server:', error);
+  process.exit(1);
 });
 
 module.exports = app;

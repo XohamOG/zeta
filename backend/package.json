@@ -22,6 +22,7 @@
   "dependencies": {
     "@zetachain/toolkit": "^12.0.0",
     "@zetachain/protocol-contracts": "^10.0.0",
+    "@google/generative-ai": "^0.2.1",
     "express": "^4.18.2",
     "cors": "^2.8.5",
     "helmet": "^7.0.0",
@@ -41,7 +42,11 @@
     "socket.io": "^4.7.2",
     "axios": "^1.5.0",
     "crypto": "^1.0.1",
-    "uuid": "^9.0.1"
+    "uuid": "^9.0.1",
+    "querystring": "^0.2.1",
+    "form-data": "^4.0.0",
+    "sharp": "^0.32.6",
+    "winston": "^3.11.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1",
